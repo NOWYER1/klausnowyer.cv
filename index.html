@@ -727,7 +727,7 @@
     <main class="wrapper">
       <!-- 1. Announcement Banner -->
       <section class="section-box banner" id="announceBanner" aria-label="Announcement">
-        <span class="banner-text"><strong>Klaus Market:</strong> Orders open via secondary Telegram &amp; email.</span>
+        <span class="banner-text"><strong>Klaus Market:</strong> Orders open via Telegram &amp; email.</span>
         <button class="banner-close" id="closeBanner" type="button" aria-label="Close announcement">×</button>
       </section>
 
@@ -808,11 +808,11 @@
           <span class="link-badge">Open ↗</span>
         </a>
 
-        <a class="link-item" id="orderAccountLink" href="https://t.me/@SHlZ0" target="_blank" rel="noopener noreferrer">
+        <a class="link-item" id="orderAccountLink" href="https://t.me/YourSecondAccount" target="_blank" rel="noopener noreferrer">
           <div class="icon-box icon-order">DM</div>
           <div class="link-text">
             <span class="link-title">Order Desk (Telegram)</span>
-            <span class="link-sub" id="orderAccountLabel">@@SHlZ0</span>
+            <span class="link-sub" id="orderAccountLabel">@YourSecondAccount</span>
           </div>
           <span class="link-badge">Message ↗</span>
         </a>
@@ -852,7 +852,7 @@
 
         <div class="action-row">
           <button class="btn-secondary" id="copyOrderBtn" type="button">Copy Order</button>
-          <a class="btn-primary" id="sendOrderTgBtn" href="https://t.me/@SHlZ0" target="_blank" rel="noopener noreferrer">Send on Telegram</a>
+          <a class="btn-primary" id="sendOrderTgBtn" href="https://t.me/YourSecondAccount" target="_blank" rel="noopener noreferrer">Send on Telegram</a>
         </div>
       </section>
 
@@ -876,7 +876,7 @@
   </div>
 
   <script>
-    const ORDER_TG_USERNAME = "@SHlZ0"; // Replace with your secondary Telegram username
+    const ORDER_TG_USERNAME = "YourSecondAccount"; // Replace with your Telegram username
     const SITE_URL = "https://klausnowyer.cv";
     const EMAIL = "klaus@klausnowyer.cv";
 
@@ -914,7 +914,7 @@
       dot.addEventListener("click", () => applyTheme(dot.dataset.setTheme));
     });
 
-    // Secondary Telegram account link setup
+    // Telegram account link setup
     const orderAccountLink = document.getElementById("orderAccountLink");
     const orderAccountLabel = document.getElementById("orderAccountLabel");
     orderAccountLink.href = `https://t.me/${ORDER_TG_USERNAME}`;
