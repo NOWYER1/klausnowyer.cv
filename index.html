@@ -10,32 +10,103 @@
   <meta property="og:image" content="avatar.jpg" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/jpeg" href="avatar.jpg" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
   <style>
+    :root {
+      --bg-main: #080a0f;
+      --card-bg: rgba(15, 19, 28, 0.9);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-1: #fbbf24;
+      --accent-2: #f59e0b;
+      --accent-glow: rgba(251, 191, 36, 0.24);
+      --frame-neon: #ff2a55;
+      --frame-glow: rgba(255, 42, 85, 0.34);
+      --spot-color: rgba(251, 191, 36, 0.14);
+    }
+
+    body[data-theme="cyan"] {
+      --accent-1: #38bdf8;
+      --accent-2: #0284c7;
+      --accent-glow: rgba(56, 189, 248, 0.24);
+      --frame-neon: #ff2a55;
+      --frame-glow: rgba(255, 42, 85, 0.32);
+      --spot-color: rgba(56, 189, 248, 0.14);
+    }
+
+    body[data-theme="crimson"] {
+      --accent-1: #fb7185;
+      --accent-2: #e11d48;
+      --accent-glow: rgba(251, 113, 133, 0.24);
+      --frame-neon: #fbbf24;
+      --frame-glow: rgba(251, 191, 36, 0.28);
+      --spot-color: rgba(251, 113, 133, 0.14);
+    }
+
+    @property --angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background-color: #080a0f;
+      background-color: var(--bg-main);
       background-image:
-        radial-gradient(circle at 50% 10%, rgba(245, 158, 11, 0.16), transparent 46%),
-        radial-gradient(circle at 85% 80%, rgba(234, 88, 12, 0.08), transparent 42%),
-        radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+        radial-gradient(circle at 50% 8%, var(--accent-glow), transparent 46%),
+        radial-gradient(circle at 88% 85%, rgba(255, 42, 85, 0.08), transparent 42%),
+        radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 24px 24px;
-      color: #f1f5f9;
+      color: var(--text-main);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
-      padding: 20px 16px;
+      padding: 20px 14px;
+      overflow-x: hidden;
     }
 
-    .wrapper {
+    /* Outer Neon Frame around the entire page container */
+    .outer-frame {
+      position: relative;
       width: 100%;
-      max-width: 440px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      max-width: 456px;
+      padding: 12px;
+      border-radius: 26px;
+      background: rgba(9, 12, 18, 0.72);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.68),
+        0 0 28px var(--frame-glow);
       animation: fadeUp 0.5s ease-out;
+    }
+
+    .outer-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      padding: 1.5px;
+      background: conic-gradient(
+        from var(--angle),
+        transparent 0deg,
+        transparent 275deg,
+        rgba(255, 42, 85, 0.25) 305deg,
+        var(--frame-neon) 338deg,
+        #ff8fa3 352deg,
+        var(--frame-neon) 360deg
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      animation: spinNeon 6.5s linear infinite;
+      filter: drop-shadow(0 0 6px var(--frame-neon));
+    }
+
+    @keyframes spinNeon {
+      to { --angle: 360deg; }
     }
 
     @keyframes fadeUp {
@@ -43,18 +114,39 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .section-box {
+    .wrapper {
       position: relative;
-      background: rgba(16, 20, 29, 0.88);
+      z-index: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Inner Bento Cards with their own subtle orbiting accent neon border */
+    .section-box {
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      background: var(--card-bg);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 20px;
       box-shadow:
-        0 18px 40px rgba(0, 0, 0, 0.55),
-        0 0 0 1px rgba(245, 158, 11, 0.06),
-        inset 0 1px 0 rgba(255, 255, 255, 0.11);
+        0 14px 32px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
       overflow: hidden;
+    }
+
+    .section-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(240px circle at var(--mx) var(--my), var(--spot-color), transparent 70%);
+      pointer-events: none;
+      opacity: 0.9;
+      transition: opacity 0.2s ease;
     }
 
     .section-box::before {
@@ -63,31 +155,134 @@
       inset: 0;
       border-radius: 20px;
       padding: 1px;
-      background: linear-gradient(
-        135deg,
-        rgba(251, 191, 36, 0.34),
-        rgba(255, 255, 255, 0.05) 38%,
-        rgba(234, 88, 12, 0.22) 100%
+      background: conic-gradient(
+        from calc(var(--angle) + 120deg),
+        rgba(255, 255, 255, 0.06) 0deg,
+        rgba(255, 255, 255, 0.06) 250deg,
+        var(--accent-2) 305deg,
+        var(--accent-1) 335deg,
+        rgba(255, 255, 255, 0.08) 360deg
       );
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
       pointer-events: none;
+      animation: spinNeon 9s linear infinite;
     }
 
+    .section-box > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Announcement Banner */
+    .banner {
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.12), rgba(255, 42, 85, 0.1));
+    }
+
+    .banner.hidden {
+      display: none;
+    }
+
+    .banner-text {
+      color: #f8fafc;
+      line-height: 1.35;
+    }
+
+    .banner-text strong {
+      color: var(--accent-1);
+    }
+
+    .banner-close {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    /* Top utility row: Theme Switcher + Share/QR */
+    .top-tools {
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .theme-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tool-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-right: 2px;
+    }
+
+    .theme-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .theme-dot.active {
+      transform: scale(1.15);
+      border-color: #ffffff;
+    }
+
+    .dot-gold { background: linear-gradient(135deg, #fbbf24, #ea580c); }
+    .dot-cyan { background: linear-gradient(135deg, #38bdf8, #0284c7); }
+    .dot-crimson { background: linear-gradient(135deg, #fb7185, #e11d48); }
+
+    .mini-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-main);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--accent-1);
+      color: var(--accent-1);
+    }
+
+    /* Hero */
     .hero {
-      padding: 24px 20px 20px;
+      padding: 22px 18px 18px;
       text-align: center;
     }
 
     .avatar-ring {
-      width: 88px;
-      height: 88px;
+      width: 84px;
+      height: 84px;
       margin: 0 auto 12px;
       padding: 3px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #fbbf24, #ea580c, rgba(255, 255, 255, 0.15));
-      box-shadow: 0 0 26px rgba(245, 158, 11, 0.28);
+      background: linear-gradient(135deg, var(--accent-1), var(--frame-neon));
+      box-shadow: 0 0 24px var(--accent-glow);
     }
 
     .avatar-wrap {
@@ -99,9 +294,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 30px;
+      font-size: 28px;
       font-weight: 700;
-      color: #fbbf24;
+      color: var(--accent-1);
     }
 
     .avatar-wrap img {
@@ -112,19 +307,19 @@
     }
 
     h1 {
-      font-size: 25px;
+      font-size: 24px;
       font-weight: 700;
       letter-spacing: -0.4px;
-      margin-bottom: 6px;
-      color: #ffffff;
+      margin-bottom: 5px;
     }
 
     .bio {
-      color: #94a3b8;
-      font-size: 13.5px;
-      line-height: 1.55;
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1.5;
     }
 
+    /* Date, Time & Online Status */
     .meta-bar {
       padding: 10px 14px;
       display: flex;
@@ -135,7 +330,7 @@
     }
 
     .meta-date {
-      color: #94a3b8;
+      color: var(--text-muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -151,10 +346,10 @@
     .meta-time {
       font-variant-numeric: tabular-nums;
       font-weight: 600;
-      color: #fbbf24;
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(251, 191, 36, 0.22);
-      padding: 4px 9px;
+      color: var(--accent-1);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 4px 8px;
       border-radius: 8px;
       white-space: nowrap;
     }
@@ -168,14 +363,14 @@
       border: 1px solid rgba(74, 222, 128, 0.28);
       font-size: 11.5px;
       font-weight: 500;
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 8px;
       white-space: nowrap;
     }
 
     .pulse-dot {
-      width: 6.5px;
-      height: 6.5px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: #4ade80;
       box-shadow: 0 0 8px #4ade80;
@@ -187,11 +382,12 @@
       50% { opacity: 0.45; transform: scale(0.85); }
     }
 
+    /* Services & Live Stock Status */
     .what-box {
-      padding: 14px 16px;
+      padding: 13px 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .box-top {
@@ -202,55 +398,87 @@
     }
 
     .box-label {
-      font-size: 11.5px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #94a3b8;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
     }
 
     .proj-status {
       font-size: 11px;
       font-weight: 600;
-      color: #fbbf24;
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(251, 191, 36, 0.22);
+      color: var(--accent-1);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       padding: 3px 8px;
       border-radius: 999px;
-      white-space: nowrap;
     }
 
     .what-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .what-row {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       padding: 8px 10px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.025);
       border: 1px solid rgba(255, 255, 255, 0.06);
     }
 
+    .what-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
     .what-key {
       font-size: 12.5px;
       font-weight: 600;
-      color: #f8fafc;
-      white-space: nowrap;
+      color: var(--text-main);
     }
 
     .what-val {
-      font-size: 12px;
-      color: #94a3b8;
-      text-align: right;
-      line-height: 1.4;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
     }
 
+    .stock-pill {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .stock-avail {
+      color: #4ade80;
+      background: rgba(74, 222, 128, 0.12);
+      border: 1px solid rgba(74, 222, 128, 0.25);
+    }
+
+    .stock-fast {
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .stock-custom {
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+    }
+
+    /* Links & Order Actions */
     .links-box {
       padding: 10px;
       display: flex;
@@ -260,16 +488,16 @@
 
     .link-item {
       display: grid;
-      grid-template-columns: 38px 1fr auto;
+      grid-template-columns: 36px 1fr auto;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       width: 100%;
       padding: 10px 12px;
       background: rgba(255, 255, 255, 0.025);
       border: 1px solid rgba(255, 255, 255, 0.07);
       border-radius: 14px;
       text-decoration: none;
-      color: #f1f5f9;
+      color: var(--text-main);
       cursor: pointer;
       font-family: inherit;
       text-align: left;
@@ -278,17 +506,19 @@
 
     .link-item:hover {
       background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(251, 191, 36, 0.45);
+      border-color: var(--accent-1);
       transform: translateY(-1px);
     }
 
     .icon-box {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
     }
 
     .icon-tg {
@@ -297,15 +527,21 @@
       border: 1px solid rgba(56, 189, 248, 0.24);
     }
 
+    .icon-order {
+      background: rgba(255, 42, 85, 0.14);
+      color: #ff6b88;
+      border: 1px solid rgba(255, 42, 85, 0.28);
+    }
+
     .icon-mail {
       background: rgba(251, 191, 36, 0.13);
-      color: #fbbf24;
+      color: var(--accent-1);
       border: 1px solid rgba(251, 191, 36, 0.24);
     }
 
     .icon-box svg {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       fill: currentColor;
     }
 
@@ -319,13 +555,12 @@
     .link-title {
       font-size: 13.5px;
       font-weight: 600;
-      color: #f8fafc;
       line-height: 1.25;
     }
 
     .link-sub {
-      font-size: 12px;
-      color: #94a3b8;
+      font-size: 11.5px;
+      color: var(--text-muted);
       line-height: 1.25;
       white-space: nowrap;
       overflow: hidden;
@@ -333,21 +568,14 @@
     }
 
     .link-badge {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      color: #cbd5e1;
+      color: #e2e8f0;
       background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 5px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 5px 9px;
       border-radius: 8px;
       white-space: nowrap;
-      transition: all 0.2s ease;
-    }
-
-    .link-item:hover .link-badge {
-      color: #fbbf24;
-      border-color: rgba(251, 191, 36, 0.3);
-      background: rgba(251, 191, 36, 0.12);
     }
 
     .link-badge.copied {
@@ -356,97 +584,348 @@
       background: rgba(74, 222, 128, 0.14) !important;
     }
 
+    /* Order Builder Drawer/Box */
+    .order-builder {
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .field-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    select, input, textarea {
+      width: 100%;
+      background: rgba(8, 11, 17, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--accent-1);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 54px;
+    }
+
+    .preview-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      white-space: pre-line;
+      line-height: 1.45;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-primary, .btn-secondary {
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #090c12;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
     .footer {
-      padding: 10px 16px;
+      padding: 10px 14px;
       text-align: center;
       font-size: 11.5px;
       color: #64748b;
     }
+
+    /* Share & QR Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 320px;
+      background: #101520;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .modal-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .qr-box {
+      margin: 0 auto;
+      padding: 10px;
+      background: #ffffff;
+      border-radius: 14px;
+      min-width: 168px;
+      min-height: 168px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #090c12;
+      font-size: 11px;
+    }
   </style>
 </head>
-<body>
-  <main class="wrapper">
-    <section class="section-box hero">
-      <div class="avatar-ring">
-        <div class="avatar-wrap" id="avatarWrap">
-          <img src="avatar.jpg" alt="Klaus Nowyer" onerror="this.remove(); document.getElementById('avatarWrap').textContent='K';" />
+<body data-theme="gold">
+  <div class="outer-frame" id="outerFrame">
+    <main class="wrapper">
+      <!-- 1. Announcement Banner -->
+      <section class="section-box banner" id="announceBanner" aria-label="Announcement">
+        <span class="banner-text"><strong>Klaus Market:</strong> Orders open via secondary Telegram &amp; email.</span>
+        <button class="banner-close" id="closeBanner" type="button" aria-label="Close announcement">×</button>
+      </section>
+
+      <!-- 2. Theme Switcher & Share/QR -->
+      <section class="section-box top-tools" aria-label="Appearance and Share">
+        <div class="theme-group">
+          <span class="tool-label">Theme</span>
+          <button class="theme-dot dot-gold active" data-set-theme="gold" type="button" title="Gold & Crimson Frame"></button>
+          <button class="theme-dot dot-cyan" data-set-theme="cyan" type="button" title="Cyan & Crimson Frame"></button>
+          <button class="theme-dot dot-crimson" data-set-theme="crimson" type="button" title="Crimson & Gold Frame"></button>
         </div>
+        <button class="mini-btn" id="openShareBtn" type="button">Share / QR</button>
+      </section>
+
+      <!-- 3. Hero Profile -->
+      <section class="section-box hero">
+        <div class="avatar-ring">
+          <div class="avatar-wrap" id="avatarWrap">
+            <img src="avatar.jpg" alt="Klaus Nowyer" onerror="this.remove(); document.getElementById('avatarWrap').textContent='K';" />
+          </div>
+        </div>
+        <h1>Klaus Nowyer</h1>
+        <p class="bio">Custom bots &amp; coding, Telegram services, and EN/FA translation.</p>
+      </section>
+
+      <!-- 4. Date, Time & Online Status -->
+      <section class="section-box meta-bar" aria-label="Status, Date and Time">
+        <span class="meta-date" id="liveDate">—</span>
+        <div class="meta-right">
+          <span class="meta-time" id="liveTime">--:--</span>
+          <span class="status"><span class="pulse-dot"></span> Online</span>
+        </div>
+      </section>
+
+      <!-- 5. Services & Live Availability Status -->
+      <section class="section-box what-box" aria-label="Services and Availability">
+        <div class="box-top">
+          <span class="box-label">Services &amp; Stock</span>
+          <span class="proj-status">Projects: Active</span>
+        </div>
+        <div class="what-list">
+          <div class="what-row">
+            <div class="what-main">
+              <span class="what-key">Bots &amp; Custom Code</span>
+              <span class="what-val">Custom bots, scripts &amp; maintenance</span>
+            </div>
+            <span class="stock-pill stock-custom">Available</span>
+          </div>
+          <div class="what-row">
+            <div class="what-main">
+              <span class="what-key">Telegram Services</span>
+              <span class="what-val">Gifts, Stars, Premium, Gram Wallet &amp; virtual accounts</span>
+            </div>
+            <span class="stock-pill stock-fast">In Stock</span>
+          </div>
+          <div class="what-row">
+            <div class="what-main">
+              <span class="what-key">Translation (EN ↔ FA)</span>
+              <span class="what-val">English ↔ Persian text &amp; localization</span>
+            </div>
+            <span class="stock-pill stock-avail">Open</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Direct Channel, Secondary Order Account & Email -->
+      <section class="section-box links-box" aria-label="Direct Links">
+        <a class="link-item" href="https://t.me/Klaus_Market" target="_blank" rel="noopener noreferrer">
+          <div class="icon-box icon-tg">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+            </svg>
+          </div>
+          <div class="link-text">
+            <span class="link-title">Telegram Channel</span>
+            <span class="link-sub">@Klaus_Market</span>
+          </div>
+          <span class="link-badge">Open ↗</span>
+        </a>
+
+        <a class="link-item" id="orderAccountLink" href="https://t.me/YourSecondAccount" target="_blank" rel="noopener noreferrer">
+          <div class="icon-box icon-order">DM</div>
+          <div class="link-text">
+            <span class="link-title">Order Desk (Telegram)</span>
+            <span class="link-sub" id="orderAccountLabel">@YourSecondAccount</span>
+          </div>
+          <span class="link-badge">Message ↗</span>
+        </a>
+
+        <button class="link-item" id="copyEmailBtn" type="button">
+          <div class="icon-box icon-mail">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+            </svg>
+          </div>
+          <div class="link-text">
+            <span class="link-title">Direct Email</span>
+            <span class="link-sub">klaus@klausnowyer.cv</span>
+          </div>
+          <span class="link-badge" id="copyBadge">Copy</span>
+        </button>
+      </section>
+
+      <!-- 7. Smart Order Message Builder -->
+      <section class="section-box order-builder" aria-label="Order Message Builder">
+        <div class="box-top">
+          <span class="box-label">Quick Order Builder</span>
+          <span class="proj-status">Ready to Send</span>
+        </div>
+
+        <div class="field-row">
+          <select id="serviceSelect" aria-label="Service type">
+            <option value="Custom Bot / Coding">Custom Bot / Coding</option>
+            <option value="Telegram Gifts / Stars">Telegram Gifts / Stars</option>
+            <option value="Telegram Premium / Gram Wallet / Virtual Account">Telegram Premium / Gram Wallet / Virtual Account</option>
+            <option value="Translation (EN ↔ FA)">Translation (EN ↔ FA)</option>
+          </select>
+          <textarea id="orderDetails" placeholder="Write short details (quantity, features, word count, or deadline)..."></textarea>
+        </div>
+
+        <div class="preview-box" id="orderPreview"></div>
+
+        <div class="action-row">
+          <button class="btn-secondary" id="copyOrderBtn" type="button">Copy Order</button>
+          <a class="btn-primary" id="sendOrderTgBtn" href="https://t.me/YourSecondAccount" target="_blank" rel="noopener noreferrer">Send on Telegram</a>
+        </div>
+      </section>
+
+      <footer class="section-box footer">
+        © 2026 Klaus Nowyer · klausnowyer.cv
+      </footer>
+    </main>
+  </div>
+
+  <!-- Share & QR Modal -->
+  <div class="modal-backdrop" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="modal-card">
+      <div class="modal-title" id="shareTitle">Share klausnowyer.cv</div>
+      <div class="modal-sub">Scan QR code or copy direct link</div>
+      <div class="qr-box" id="qrContainer">Loading QR...</div>
+      <div class="action-row">
+        <button class="btn-secondary" id="copySiteLinkBtn" type="button">Copy Link</button>
+        <button class="btn-primary" id="closeShareBtn" type="button">Done</button>
       </div>
-
-      <h1>Klaus Nowyer</h1>
-      <p class="bio">Custom bots &amp; coding, Telegram services, and EN/FA translation.</p>
-    </section>
-
-    <section class="section-box meta-bar" aria-label="Status, Date and Time">
-      <span class="meta-date" id="liveDate">—</span>
-      <div class="meta-right">
-        <span class="meta-time" id="liveTime">--:--</span>
-        <span class="status"><span class="pulse-dot"></span> Online</span>
-      </div>
-    </section>
-
-    <section class="section-box what-box" aria-label="Activity and Status">
-      <div class="box-top">
-        <span class="box-label">What I Do</span>
-        <span class="proj-status">Projects: Active</span>
-      </div>
-      <div class="what-list">
-        <div class="what-row">
-          <span class="what-key">Bots &amp; Code</span>
-          <span class="what-val">Custom bots &amp; coding</span>
-        </div>
-        <div class="what-row">
-          <span class="what-key">Telegram</span>
-          <span class="what-val">Gifts, Stars, Premium, Gram Wallet &amp; virtual accounts</span>
-        </div>
-        <div class="what-row">
-          <span class="what-key">Translation</span>
-          <span class="what-val">English ↔ Persian</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-box links-box" aria-label="Links and Contact">
-      <a class="link-item" href="https://t.me/Klaus_Market" target="_blank" rel="noopener noreferrer">
-        <div class="icon-box icon-tg">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-          </svg>
-        </div>
-        <div class="link-text">
-          <span class="link-title">Telegram Channel</span>
-          <span class="link-sub">@Klaus_Market</span>
-        </div>
-        <span class="link-badge">Open ↗</span>
-      </a>
-
-      <button class="link-item" id="copyEmailBtn" type="button">
-        <div class="icon-box icon-mail">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
-          </svg>
-        </div>
-        <div class="link-text">
-          <span class="link-title">Direct Email</span>
-          <span class="link-sub">klaus@klausnowyer.cv</span>
-        </div>
-        <span class="link-badge" id="copyBadge">Copy</span>
-      </button>
-    </section>
-
-    <footer class="section-box footer">
-      © 2026 Klaus Nowyer · klausnowyer.cv
-    </footer>
-  </main>
+    </div>
+  </div>
 
   <script>
+    const ORDER_TG_USERNAME = "YourSecondAccount"; // Replace with your secondary Telegram username
+    const SITE_URL = "https://klausnowyer.cv";
+    const EMAIL = "klaus@klausnowyer.cv";
+
+    // Spotlight glow following pointer/touch on cards
+    document.querySelectorAll(".section-box").forEach((box) => {
+      const moveSpot = (clientX, clientY) => {
+        const rect = box.getBoundingClientRect();
+        const x = ((clientX - rect.left) / rect.width) * 100;
+        const y = ((clientY - rect.top) / rect.height) * 100;
+        box.style.setProperty("--mx", `${x.toFixed(1)}%`);
+        box.style.setProperty("--my", `${y.toFixed(1)}%`);
+      };
+      box.addEventListener("pointermove", (e) => moveSpot(e.clientX, e.clientY));
+      box.addEventListener("pointerdown", (e) => moveSpot(e.clientX, e.clientY));
+    });
+
+    // Announcement Banner
+    const banner = document.getElementById("announceBanner");
+    document.getElementById("closeBanner").addEventListener("click", () => {
+      banner.classList.add("hidden");
+    });
+
+    // Theme Switcher
+    const themeDots = document.querySelectorAll(".theme-dot");
+    const savedTheme = localStorage.getItem("klaus_theme") || "gold";
+    function applyTheme(theme) {
+      document.body.setAttribute("data-theme", theme);
+      localStorage.setItem("klaus_theme", theme);
+      themeDots.forEach((dot) => {
+        dot.classList.toggle("active", dot.dataset.setTheme === theme);
+      });
+    }
+    applyTheme(savedTheme);
+    themeDots.forEach((dot) => {
+      dot.addEventListener("click", () => applyTheme(dot.dataset.setTheme));
+    });
+
+    // Secondary Telegram account link setup
+    const orderAccountLink = document.getElementById("orderAccountLink");
+    const orderAccountLabel = document.getElementById("orderAccountLabel");
+    orderAccountLink.href = `https://t.me/${ORDER_TG_USERNAME}`;
+    orderAccountLabel.textContent = `@${ORDER_TG_USERNAME}`;
+
+    // Copy Email
     const copyBtn = document.getElementById("copyEmailBtn");
     const copyBadge = document.getElementById("copyBadge");
-    const email = "klaus@klausnowyer.cv";
-
     copyBtn.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(email);
+        await navigator.clipboard.writeText(EMAIL);
         copyBadge.textContent = "Copied ✓";
         copyBadge.classList.add("copied");
         setTimeout(() => {
@@ -454,13 +933,13 @@
           copyBadge.classList.remove("copied");
         }, 1800);
       } catch {
-        window.location.href = `mailto:${email}`;
+        window.location.href = `mailto:${EMAIL}`;
       }
     });
 
+    // Live Date & Time
     const dateEl = document.getElementById("liveDate");
     const timeEl = document.getElementById("liveTime");
-
     function updateClock() {
       const now = new Date();
       dateEl.textContent = now.toLocaleDateString("en-US", {
@@ -474,9 +953,80 @@
         minute: "2-digit"
       });
     }
-
     updateClock();
     setInterval(updateClock, 15000);
+
+    // Order Builder
+    const serviceSelect = document.getElementById("serviceSelect");
+    const orderDetails = document.getElementById("orderDetails");
+    const orderPreview = document.getElementById("orderPreview");
+    const sendOrderTgBtn = document.getElementById("sendOrderTgBtn");
+    const copyOrderBtn = document.getElementById("copyOrderBtn");
+
+    function buildOrderText() {
+      const service = serviceSelect.value;
+      const details = orderDetails.value.trim() || "Please share details & pricing.";
+      return `Hello Klaus Market,\nService: ${service}\nDetails: ${details}`;
+    }
+
+    function refreshOrderBuilder() {
+      const text = buildOrderText();
+      orderPreview.textContent = text;
+      sendOrderTgBtn.href = `https://t.me/${ORDER_TG_USERNAME}?text=${encodeURIComponent(text)}`;
+    }
+
+    serviceSelect.addEventListener("change", refreshOrderBuilder);
+    orderDetails.addEventListener("input", refreshOrderBuilder);
+    refreshOrderBuilder();
+
+    copyOrderBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(buildOrderText());
+        const prev = copyOrderBtn.textContent;
+        copyOrderBtn.textContent = "Copied ✓";
+        setTimeout(() => (copyOrderBtn.textContent = prev), 1600);
+      } catch {}
+    });
+
+    // Share & QR Modal
+    const shareModal = document.getElementById("shareModal");
+    const openShareBtn = document.getElementById("openShareBtn");
+    const closeShareBtn = document.getElementById("closeShareBtn");
+    const copySiteLinkBtn = document.getElementById("copySiteLinkBtn");
+    const qrContainer = document.getElementById("qrContainer");
+    let qrRendered = false;
+
+    openShareBtn.addEventListener("click", () => {
+      shareModal.classList.add("open");
+      if (!qrRendered) {
+        if (window.QRCode) {
+          qrContainer.textContent = "";
+          new QRCode(qrContainer, {
+            text: SITE_URL,
+            width: 148,
+            height: 148,
+            colorDark: "#090c12",
+            colorLight: "#ffffff"
+          });
+          qrRendered = true;
+        } else {
+          qrContainer.textContent = SITE_URL;
+        }
+      }
+    });
+
+    closeShareBtn.addEventListener("click", () => shareModal.classList.remove("open"));
+    shareModal.addEventListener("click", (e) => {
+      if (e.target === shareModal) shareModal.classList.remove("open");
+    });
+
+    copySiteLinkBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(SITE_URL);
+        copySiteLinkBtn.textContent = "Copied ✓";
+        setTimeout(() => (copySiteLinkBtn.textContent = "Copy Link"), 1600);
+      } catch {}
+    });
   </script>
 </body>
 </html>
