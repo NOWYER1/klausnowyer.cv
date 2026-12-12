@@ -102,7 +102,6 @@
       mask-composite: exclude;
       pointer-events: none;
       animation: spinNeon 6.5s linear infinite;
-      filter: drop-shadow(0 0 6px var(--frame-neon));
     }
 
     @keyframes spinNeon {
@@ -123,51 +122,27 @@
       gap: 10px;
     }
 
-    /* Inner Bento Cards with their own subtle orbiting accent neon border */
+    /* Lightweight cards with clean theme-reactive border (default soft blue) */
     .section-box {
-      --mx: 50%;
-      --my: 50%;
+      --card-border: rgba(56, 189, 248, 0.22);
       position: relative;
       background: var(--card-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--card-border);
       border-radius: 20px;
-      box-shadow:
-        0 14px 32px rgba(0, 0, 0, 0.48),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
       overflow: hidden;
     }
 
-    .section-box::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(240px circle at var(--mx) var(--my), var(--spot-color), transparent 70%);
-      pointer-events: none;
-      opacity: 0.9;
-      transition: opacity 0.2s ease;
+    body[data-theme="gold"] .section-box {
+      --card-border: rgba(56, 189, 248, 0.22);
     }
 
-    .section-box::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 20px;
-      padding: 1px;
-      background: conic-gradient(
-        from calc(var(--angle) + 120deg),
-        rgba(255, 255, 255, 0.06) 0deg,
-        rgba(255, 255, 255, 0.06) 250deg,
-        var(--accent-2) 305deg,
-        var(--accent-1) 335deg,
-        rgba(255, 255, 255, 0.08) 360deg
-      );
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-      animation: spinNeon 9s linear infinite;
+    body[data-theme="cyan"] .section-box {
+      --card-border: rgba(56, 189, 248, 0.34);
+    }
+
+    body[data-theme="crimson"] .section-box {
+      --card-border: rgba(251, 113, 133, 0.28);
     }
 
     .section-box > * {
@@ -735,9 +710,9 @@
       <section class="section-box top-tools" aria-label="Appearance and Share">
         <div class="theme-group">
           <span class="tool-label">Theme</span>
-          <button class="theme-dot dot-gold active" data-set-theme="gold" type="button" title="Gold & Crimson Frame"></button>
-          <button class="theme-dot dot-cyan" data-set-theme="cyan" type="button" title="Cyan & Crimson Frame"></button>
-          <button class="theme-dot dot-crimson" data-set-theme="crimson" type="button" title="Crimson & Gold Frame"></button>
+          <button class="theme-dot dot-gold active" data-set-theme="gold" type="button" title="Soft Blue Cards & Crimson Frame"></button>
+          <button class="theme-dot dot-cyan" data-set-theme="cyan" type="button" title="Cyan Cards & Crimson Frame"></button>
+          <button class="theme-dot dot-crimson" data-set-theme="crimson" type="button" title="Rose Cards & Gold Frame"></button>
         </div>
         <button class="mini-btn" id="openShareBtn" type="button">Share / QR</button>
       </section>
@@ -808,11 +783,11 @@
           <span class="link-badge">Open ↗</span>
         </a>
 
-        <a class="link-item" id="orderAccountLink" href="https://t.me/SHlZ0" target="_blank" rel="noopener noreferrer">
+        <a class="link-item" id="orderAccountLink" href="https://t.me/SHIZ0" target="_blank" rel="noopener noreferrer">
           <div class="icon-box icon-order">DM</div>
           <div class="link-text">
             <span class="link-title">Order Desk (Telegram)</span>
-            <span class="link-sub" id="orderAccountLabel">@SHlZ0</span>
+            <span class="link-sub" id="orderAccountLabel">@SHIZ0</span>
           </div>
           <span class="link-badge">Message ↗</span>
         </a>
@@ -852,7 +827,7 @@
 
         <div class="action-row">
           <button class="btn-secondary" id="copyOrderBtn" type="button">Copy Order</button>
-          <a class="btn-primary" id="sendOrderTgBtn" href="https://t.me/SHlZ0" target="_blank" rel="noopener noreferrer">Send on Telegram</a>
+          <a class="btn-primary" id="sendOrderTgBtn" href="https://t.me/SHIZ0" target="_blank" rel="noopener noreferrer">Send on Telegram</a>
         </div>
       </section>
 
@@ -876,22 +851,10 @@
   </div>
 
   <script>
-    const ORDER_TG_USERNAME = "SHlZ0"; // Replace with your Telegram username
+    const ORDER_TG_USERNAME = "SHIZ0";
     const SITE_URL = "https://klausnowyer.cv";
     const EMAIL = "klaus@klausnowyer.cv";
 
-    // Spotlight glow following pointer/touch on cards
-    document.querySelectorAll(".section-box").forEach((box) => {
-      const moveSpot = (clientX, clientY) => {
-        const rect = box.getBoundingClientRect();
-        const x = ((clientX - rect.left) / rect.width) * 100;
-        const y = ((clientY - rect.top) / rect.height) * 100;
-        box.style.setProperty("--mx", `${x.toFixed(1)}%`);
-        box.style.setProperty("--my", `${y.toFixed(1)}%`);
-      };
-      box.addEventListener("pointermove", (e) => moveSpot(e.clientX, e.clientY));
-      box.addEventListener("pointerdown", (e) => moveSpot(e.clientX, e.clientY));
-    });
 
     // Announcement Banner
     const banner = document.getElementById("announceBanner");
