@@ -57,9 +57,14 @@
       border-radius: 8px;
       font-size: 14px;
       font-weight: 600;
+      cursor: pointer;
+      border: none;
       transition: background 0.2s;
+      font-family: inherit;
     }
-    .btn:hover { background: #2ea043; }
+    .btn:hover {
+      background: #2ea043;
+    }
   </style>
 </head>
 <body>
@@ -67,7 +72,23 @@
     <span class="status">● Online</span>
     <h1>Klaus Nowyer</h1>
     <p>Personal space &amp; projects.<br>More updates coming soon.</p>
-    <a class="btn" href="mailto:klaus@klausnowyer.cv">Contact Me</a>
+    <button class="btn" id="copyEmailBtn" type="button">Copy Email</button>
   </div>
+
+  <script>
+    const copyBtn = document.getElementById("copyEmailBtn");
+    const email = "klaus@klausnowyer.cv";
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+        const oldText = copyBtn.textContent;
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => { copyBtn.textContent = oldText; }, 1600);
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+  </script>
 </body>
 </html>
