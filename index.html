@@ -9,12 +9,13 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background-color: #090b10;
+      background-color: #080a0f;
       background-image:
-        radial-gradient(circle at 50% 18%, rgba(245, 158, 11, 0.14), transparent 48%),
-        radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-      background-size: 100% 100%, 24px 24px;
-      color: #f0f3f8;
+        radial-gradient(circle at 50% 10%, rgba(245, 158, 11, 0.16), transparent 46%),
+        radial-gradient(circle at 85% 80%, rgba(234, 88, 12, 0.08), transparent 42%),
+        radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      color: #f1f5f9;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       display: flex;
       justify-content: center;
@@ -23,50 +24,79 @@
       padding: 24px 16px;
     }
 
-    .card {
-      position: relative;
-      background: rgba(18, 22, 31, 0.85);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 24px;
-      padding: 36px 28px 26px;
-      max-width: 440px;
+    .wrapper {
       width: 100%;
-      text-align: center;
-      box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.65),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      animation: fadeUp 0.55s ease-out;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: fadeUp 0.5s ease-out;
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
+    .section-box {
+      position: relative;
+      background: rgba(16, 20, 29, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 20px;
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(245, 158, 11, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.11);
+      overflow: hidden;
+    }
+
+    .section-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      padding: 1px;
+      background: linear-gradient(
+        135deg,
+        rgba(251, 191, 36, 0.34),
+        rgba(255, 255, 255, 0.05) 38%,
+        rgba(234, 88, 12, 0.22) 100%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .hero {
+      padding: 28px 24px 24px;
+      text-align: center;
+    }
+
     .avatar-ring {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 16px;
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 14px;
       padding: 3px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #f59e0b, #ea580c, #30363d);
-      box-shadow: 0 0 28px rgba(245, 158, 11, 0.25);
+      background: linear-gradient(135deg, #fbbf24, #ea580c, rgba(255, 255, 255, 0.15));
+      box-shadow: 0 0 26px rgba(245, 158, 11, 0.28);
     }
 
     .avatar-wrap {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: #12161f;
+      background: #10141d;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 700;
-      color: #f59e0b;
+      color: #fbbf24;
     }
 
     .avatar-wrap img {
@@ -79,20 +109,20 @@
     .status {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      background: rgba(46, 160, 67, 0.12);
+      gap: 6px;
+      background: rgba(34, 197, 94, 0.12);
       color: #4ade80;
       border: 1px solid rgba(74, 222, 128, 0.28);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
     }
 
     .pulse-dot {
-      width: 7px;
-      height: 7px;
+      width: 6.5px;
+      height: 6.5px;
       border-radius: 50%;
       background: #4ade80;
       box-shadow: 0 0 8px #4ade80;
@@ -105,20 +135,18 @@
     }
 
     h1 {
-      font-size: 27px;
+      font-size: 26px;
       font-weight: 700;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.4px;
       margin-bottom: 8px;
-      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #ffffff;
     }
 
     .bio {
       color: #94a3b8;
-      font-size: 14.5px;
+      font-size: 14px;
       line-height: 1.6;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .tags {
@@ -126,7 +154,6 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 24px;
     }
 
     .tag {
@@ -138,40 +165,69 @@
       border-radius: 8px;
     }
 
-    .links {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      text-align: left;
-    }
-
-    .link-item {
+    .meta-bar {
+      padding: 11px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .meta-date {
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .meta-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .meta-time {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.22);
+      padding: 4px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .links-box {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .link-item {
+      display: grid;
+      grid-template-columns: 38px 1fr auto;
+      align-items: center;
+      gap: 12px;
       width: 100%;
-      padding: 13px 16px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 11px 13px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.07);
       border-radius: 14px;
       text-decoration: none;
-      color: #f0f3f8;
+      color: #f1f5f9;
       cursor: pointer;
       font-family: inherit;
-      transition: all 0.2s ease;
+      text-align: left;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
     }
 
     .link-item:hover {
-      background: rgba(255, 255, 255, 0.07);
-      border-color: rgba(245, 158, 11, 0.45);
-      transform: translateY(-2px);
-    }
-
-    .link-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(251, 191, 36, 0.45);
+      transform: translateY(-1px);
     }
 
     .icon-box {
@@ -181,19 +237,18 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
     }
 
     .icon-tg {
-      background: rgba(42, 171, 238, 0.14);
+      background: rgba(56, 189, 248, 0.13);
       color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      border: 1px solid rgba(56, 189, 248, 0.24);
     }
 
     .icon-mail {
-      background: rgba(245, 158, 11, 0.14);
+      background: rgba(251, 191, 36, 0.13);
       color: #fbbf24;
-      border: 1px solid rgba(251, 191, 36, 0.25);
+      border: 1px solid rgba(251, 191, 36, 0.24);
     }
 
     .icon-box svg {
@@ -205,6 +260,7 @@
     .link-text {
       display: flex;
       flex-direction: column;
+      gap: 2px;
       min-width: 0;
     }
 
@@ -212,11 +268,13 @@
       font-size: 14px;
       font-weight: 600;
       color: #f8fafc;
+      line-height: 1.25;
     }
 
     .link-sub {
       font-size: 12px;
-      color: #8b949e;
+      color: #94a3b8;
+      line-height: 1.25;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -225,85 +283,94 @@
     .link-badge {
       font-size: 12px;
       font-weight: 600;
-      color: #94a3b8;
+      color: #cbd5e1;
       background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.06);
       padding: 5px 10px;
       border-radius: 8px;
-      flex-shrink: 0;
+      white-space: nowrap;
       transition: all 0.2s ease;
     }
 
     .link-item:hover .link-badge {
       color: #fbbf24;
-      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(251, 191, 36, 0.3);
+      background: rgba(251, 191, 36, 0.12);
     }
 
     .link-badge.copied {
       color: #4ade80 !important;
-      background: rgba(74, 222, 128, 0.15) !important;
+      border-color: rgba(74, 222, 128, 0.35) !important;
+      background: rgba(74, 222, 128, 0.14) !important;
     }
 
     .footer {
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 11px 16px;
+      text-align: center;
       font-size: 11.5px;
       color: #64748b;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="avatar-ring">
-      <div class="avatar-wrap" id="avatarWrap">
-        <img src="avatar.jpg" alt="Klaus Nowyer" onerror="this.remove(); document.getElementById('avatarWrap').textContent='K';" />
+  <main class="wrapper">
+    <section class="section-box hero">
+      <div class="avatar-ring">
+        <div class="avatar-wrap" id="avatarWrap">
+          <img src="avatar.jpg" alt="Klaus Nowyer" onerror="this.remove(); document.getElementById('avatarWrap').textContent='K';" />
+        </div>
       </div>
-    </div>
 
-    <span class="status"><span class="pulse-dot"></span> Online</span>
-    <h1>Klaus Nowyer</h1>
-    <p class="bio">Personal space &amp; digital projects.<br>Building tools, channels &amp; clean web experiences.</p>
+      <h1>Klaus Nowyer</h1>
+      <p class="bio">Personal space &amp; digital projects.<br>Building tools, channels &amp; clean web experiences.</p>
 
-    <div class="tags">
-      <span class="tag">Projects</span>
-      <span class="tag">Automation</span>
-      <span class="tag">Telegram</span>
-    </div>
+      <div class="tags">
+        <span class="tag">Projects</span>
+        <span class="tag">Automation</span>
+        <span class="tag">Telegram</span>
+      </div>
+    </section>
 
-    <div class="links">
+    <section class="section-box meta-bar" aria-label="Status, Date and Time">
+      <span class="meta-date" id="liveDate">—</span>
+      <div class="meta-right">
+        <span class="meta-time" id="liveTime">--:--</span>
+        <span class="status"><span class="pulse-dot"></span> Online</span>
+      </div>
+    </section>
+
+    <section class="section-box links-box" aria-label="Links and Contact">
       <a class="link-item" href="https://t.me/Klaus_Market" target="_blank" rel="noopener noreferrer">
-        <div class="link-left">
-          <div class="icon-box icon-tg">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-            </svg>
-          </div>
-          <div class="link-text">
-            <span class="link-title">Telegram Channel</span>
-            <span class="link-sub">@Klaus_Market</span>
-          </div>
+        <div class="icon-box icon-tg">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+        </div>
+        <div class="link-text">
+          <span class="link-title">Telegram Channel</span>
+          <span class="link-sub">@Klaus_Market</span>
         </div>
         <span class="link-badge">Open ↗</span>
       </a>
 
       <button class="link-item" id="copyEmailBtn" type="button">
-        <div class="link-left">
-          <div class="icon-box icon-mail">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
-            </svg>
-          </div>
-          <div class="link-text">
-            <span class="link-title">Direct Email</span>
-            <span class="link-sub">klaus@klausnowyer.cv</span>
-          </div>
+        <div class="icon-box icon-mail">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+        </div>
+        <div class="link-text">
+          <span class="link-title">Direct Email</span>
+          <span class="link-sub">klaus@klausnowyer.cv</span>
         </div>
         <span class="link-badge" id="copyBadge">Copy</span>
       </button>
-    </div>
+    </section>
 
-    <div class="footer">© 2026 Klaus Nowyer · klausnowyer.cv</div>
-  </div>
+    <footer class="section-box footer">
+      © 2026 Klaus Nowyer · klausnowyer.cv
+    </footer>
+  </main>
 
   <script>
     const copyBtn = document.getElementById("copyEmailBtn");
@@ -323,6 +390,26 @@
         window.location.href = `mailto:${email}`;
       }
     });
+
+    const dateEl = document.getElementById("liveDate");
+    const timeEl = document.getElementById("liveTime");
+
+    function updateClock() {
+      const now = new Date();
+      dateEl.textContent = now.toLocaleDateString("en-US", {
+        weekday: "short",
+        month: "short",
+        day: "numeric",
+        year: "numeric"
+      });
+      timeEl.textContent = now.toLocaleTimeString("en-US", {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    updateClock();
+    setInterval(updateClock, 15000);
   </script>
 </body>
 </html>
