@@ -20,10 +20,5 @@ A dark-mode, responsive personal landing page and service hub for **Klaus Nowyer
 - **Telegram Services:** Telegram Gifts, Stars, Premium, Gram Wallet activation, and virtual-number accounts.
 - **Translation:** English ↔ Persian (`EN ↔ FA`) translation and localization.
 
-## Setup & Customization
-1. Upload `index.html` and `avatar.jpg` to the root of your GitHub Pages repository.
-2. Open `index.html` and replace `YourSecondAccount` in `ORDER_TG_USERNAME` with your secondary Telegram order/support username.
-3. Update `EMAIL`, `SITE_URL`, or service badges directly inside `index.html` whenever needed.
-
 ## License
 © 2026 Klaus Nowyer. All rights reserved.
